@@ -1,0 +1,162 @@
+/* =========================================
+   1. VARIABLES & SETUP
+   ========================================= */
+:root {
+    /* Palette Warna */
+    --color-accent: #00d2ff;       /* Warna Neon Utama */
+    --color-text-main: #ffffff;
+    --color-text-dim: rgba(255, 255, 255, 0.7);
+    
+    /* Backgrounds */
+    --bg-glass: rgba(255, 255, 255, 0.05);
+    --bg-tooltip: rgba(15, 23, 42, 0.9);
+    
+    /* Effects */
+    --shadow-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --border-light: 1px solid rgba(255, 255, 255, 0.1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Global Reset untuk konsistensi */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   2. MAIN LAYOUT & BACKGROUND
+   ========================================= */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--color-text-main);
+    
+    /* Animated Gradient Background */
+    background: linear-gradient(-45deg, #09090B, #203a43, #2c5364, #481958);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* =========================================
+   3. NAVIGATION COMPONENT
+   ========================================= */
+.nav-list {
+    display: flex;
+    list-style: none;
+    padding: 0 10px;
+    border-radius: 50px;
+    
+    /* Glassmorphism Styles */
+    background: var(--bg-glass);
+    border: var(--border-light);
+    box-shadow: var(--shadow-soft);
+    
+    /* Blur Effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-item {
+    position: relative;
+    padding: 15px 20px;
+}
+
+/* --- Link Styling --- */
+.nav-item a {
+    display: block;
+    position: relative;
+    text-decoration: none;
+    color: var(--color-text-dim);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Underline Animation Setup */
+.nav-item a::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+    transition: width 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+/* --- Navigation Hover States --- */
+.nav-item a:hover {
+    color: var(--color-text-main);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.nav-item a:hover::before {
+    width: 80%;
+    box-shadow: 0 0 10px var(--color-accent);
+}
+
+/* =========================================
+   4. TOOLTIP COMPONENT
+   ========================================= */
+.tooltip {
+    /* Positioning */
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    z-index: 10;
+    
+    /* Initial State (Hidden & Small) */
+    transform: translateX(-50%) scale(0.5);
+    transform-origin: bottom center;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    
+    /* Visuals */
+    background: var(--bg-tooltip);
+    color: var(--color-accent);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: var(--border-light);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    
+    /* Animation */
+    transition: var(--transition-bounce);
+}
+
+/* Triangle Arrow */
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--bg-tooltip) transparent transparent transparent;
+}
+
+/* --- Tooltip Hover Trigger --- */
+.nav-item:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+    bottom: 140%;
+    transform: translateX(-50%) scale(1);
+}
+
+/* =========================================
+   5. KEYFRAMES / ANIMATIONS
+   ========================================= */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
